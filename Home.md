@@ -1,0 +1,1 @@
+This is a parallel fast sweeping Eikonal solver based largely on the work of Noble, Gesret, and Belayouni (2014) and Detrixhe (2016).  The gist is that Noble et al. made a really nice finite difference stencil and Detrixhe developed some really nice parallelization strategies.  Being completely unoriginal I decided to slam the two things together.
