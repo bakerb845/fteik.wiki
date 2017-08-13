@@ -4,6 +4,7 @@ A large departure from the original fteik code is that we can no longer solver t
 
 The user must perform a few tasks to use the Fortran solver.  The C pseudo-code would look as follows:
 
+    #include <fteik_fortran.h>
     // Initialize the solver with the grid-size, origin, grid spacing, number of FSM iterations,
     // and spherical to Cartesian cutoff.  This should be done only at the beginning of the program.
     fteik_initializeF(&nz, &nx, &ny, 
