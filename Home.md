@@ -2,5 +2,5 @@ Welcome to the fteik wiki.
 
 Here you can find information on
   - building the software package (https://github.com/bakerb845/fteik/wiki/Building-the-Software)
-  - algorithmic details
+  - the underlying algorithms (https://github.com/bakerb845/fteik/wiki/Algorithmic-Details)
   - using the software package
