@@ -9,6 +9,8 @@ There are three levels of parallelism.  The lowest level is vectorization (regis
 More intuitively, one can think of the level scheduling geometrically.  Detrixhe et al. (2014) reorder the 2D  finite-difference graph with a Cuthill Mckee ordering so that the levels are given by 
 ![Natural and Cuthill McKee ordering.  Figure from Detrixhe, 2013]
 (https://github.com/bakerb845/fteik/blob/master/doxygen/sweeping12.png)
+!Natural and Cuthill McKee ordering.  Figure from Detrixhe, 2013.](https://github.com/bakerb845/fteik/blob/master/doxygen/sweeping12.png)
+
 
 [Natural sweep ordering from left to right and bottom to top and level-scheduling sweep ordering.  This ordering is the result of a Cuthill-McKee ordering.  Figure from Detrixhe et al. 2013.]
 
