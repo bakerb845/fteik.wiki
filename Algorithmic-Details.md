@@ -8,6 +8,6 @@ There are three levels of parallelism.  The lowest level is vectorization (regis
 
 More intuitively, one can think of the level scheduling geometrically.  Detrixhe et al. (2014) reorder the 2D  finite-difference graph with a Cuthill Mckee ordering so that the levels are given by 
 
-![Natural and level-scheduling order.  Figure from Saad, 2002.](https://photos.google.com/photo/AF1QipNobmmgKBAz4y1yTIFi_5QIoV1TAMjd3q88ZUZH)
+![Natural and level-scheduling order.  Figure from Saad, 2002.](https://github.com/bakerb845/fteik/blob/master/doxygen/levelOrdering.png)
 
 where each diagonal blue line is a level with travel times that can be updated independently.  
