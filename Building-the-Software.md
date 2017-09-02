@@ -30,7 +30,7 @@ I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Ma
     -DMPI_Fortran_COMPILER=/opt/intel/impi/2017.1.132/bin64/mpiifort \
     -DMPI_Fortran_INCLUDE_PATH=/opt/intel/impi/2017.1.132/include64 \
     -DMPI_Fortran_LIBRARIES=/opt/intel/impi/2017.1.132/lib64/libmpifort.so \
-    -DCMAKE_C_FLAGS="-O2 -g3 -qopenmp -Wall -qopt-report=5" \
+    -DCMAKE_C_FLAGS="-O2 -g3 -qopenmp -Wall" \
     -DCMAKE_CXX_FLAGS="-O2 -g3 -qopenmp -Wall" \
     -DCMAKE_Fortran_FLAGS="-g2 -O3 -qopenmp -xHOST -ipo -warn unused -W 1 -align array64byte" \
     -DBOOST_INCLUDE_DIR=/home/bakerb25/cpp/boost_1_64_0 \
