@@ -15,6 +15,7 @@ The HDF5 file is used an archive for velocity models and travel-time fields.  A 
   - y is the intermediate direction
   - x is the fastest direction
 
-This is distinctly different than the internal solver storage scheme which, in row-major ordering, uses a (z, x, y) convention.
+This is distinctly different than the internal solver storage scheme which, in row-major ordering, uses a (z, x, y) convention.  For this reason is recommended to use the Fortran90 accessors when specifying a velocity model or extracting a travel-time model.
+
  
 
