@@ -13,7 +13,7 @@ The HDF5 file is used an archive for velocity models and travel-time fields.  A 
 
   - z is the slowest changing direction
   - y is the intermediate direction
-  - x is the fastest convention
+  - x is the fastest direction
 
 This is distinctly different than the internal solver storage scheme which, in row-major ordering, uses a (z, x, y) convention.
  
