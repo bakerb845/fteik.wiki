@@ -9,6 +9,7 @@ This is a fairly minimal library in terms of additional software requirements.  
  - MPI
  - CMake
  - HDF5 1.10.1
+ - libxml2
  - Boost
 
 Optionally, one can potentially improve sorting with Intel's Performance Primitives.  
@@ -22,13 +23,22 @@ I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Ma
     -DCMAKE_C_COMPILER=/opt/intel/bin/icc \
     -DCMAKE_CXX_COMPILER=/opt/intel/bin/icpc \
     -DCMAKE_Fortran_COMPILER=/opt/intel/bin/ifort \
+    -DFTEIK_USE_MPI=TRUE \
+    -DMPI_C_COMPILER=/opt/intel/impi/2017.1.132/bin64/mpiicc \
+    -DMPI_C_INCLUDE_PATH=/opt/intel/impi/2017.1.132/include64 \
+    -DMPI_C_LIBRARIES=/opt/intel/impi/2017.1.132/lib64/libmpi.so \
+    -DMPI_Fortran_COMPILER=/opt/intel/impi/2017.1.132/bin64/mpiifort \
+    -DMPI_Fortran_INCLUDE_PATH=/opt/intel/impi/2017.1.132/include64 \
+    -DMPI_Fortran_LIBRARIES=/opt/intel/impi/2017.1.132/lib64/libmpifort.so \
     -DCMAKE_C_FLAGS="-O2 -g3 -qopenmp -Wall -qopt-report=5" \
     -DCMAKE_CXX_FLAGS="-O2 -g3 -qopenmp -Wall" \
-    -DCMAKE_Fortran_FLAGS="-g3 -O -qopenmp -WB -W 1 -warn unused -align array64byte -qopt-report=4" \
+    -DCMAKE_Fortran_FLAGS="-g2 -O3 -qopenmp -xHOST -ipo -warn unused -WB -W 1 -align array64byte -qopt-report=4" \
     -DBOOST_INCLUDE_DIR=/home/bakerb25/cpp/boost_1_64_0 \
     -DFTEIK_USE_H5=TRUE \
     -DFTEIK_USE_INTEL=TRUE \
     -DH5_C_INCLUDE_DIR=/home/bakerb25/C/hdf5-1.10.1_intel/include \
-    -DH5_LIBRARY=/home/bakerb25/C/hdf5-1.10.1_intel/lib/libhdf5.so
     -DIPP_LIBRARY="/opt/intel/ipp/lib/intel64_lin/libipps.so;/opt/intel/ipp/lib/intel64_lin/libippvm.so;/opt/intel/ipp/lib/intel64_lin/libippcore.so" \
     -DIPP_INCLUDE_DIR=/opt/intel/ipp/include \
+    -DH5_LIBRARY=/home/bakerb25/C/hdf5-1.10.1_intel/lib/libhdf5.so \
+    -DXML2_INCLUDE_DIR=/usr/include/libxml2 \
+    -DXML2_LIBRARY=/usr/lib/x86_64-linux-gnu/libxml2.so
