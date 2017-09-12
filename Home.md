@@ -7,6 +7,6 @@ Here you can find information on
 
 # References
 
-1. M. Noble, A. Gesret, and N. Belayouni, 2014.  Accurate 3-D finite difference computation of traveltimes in strongly heterogeneous media.  __Geophysical Journal International__, **199**, 1572-1585.
+1. M. Noble, A. Gesret, and N. Belayouni, 2014.  Accurate 3-D finite difference computation of traveltimes in strongly heterogeneous media.  _Geophysical Journal International_, **199**, 1572-1585.
 2. 
 3. 
