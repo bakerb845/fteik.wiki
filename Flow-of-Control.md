@@ -15,11 +15,9 @@ This being said, the user must now perform a few tasks to use the Fortran solver
     fteik_solver_setVelocityModel64fF(&ncell, vel, &ierr);
     // Set the source location in the velocity model (this can be done as many times as desired)
     fteik_solver_setSources64fF(1, &zs, &xs, &ys, &ierr);
-    // solve the Eikonal equation for source 1
-    fteik_solver_solveSource(1, &ierr);
-    // Solve the Eikonal equation
-    fteik_solveEikonalLSMF(&ierr);
+    // Solve the Eikonal equation for source 1 using the level-set method
+    fteik_solver_solveSourceLSMF(1, &ierr);
     // Extract the solution for the given source / velocity model pair
-    fteik_getTravelTimes64fF(&ngrd, tt, &ierr);
+    fteik_solver_getTravelTimes64fF(&ngrd, tt, &ierr);
     // Finalize the solver.  This should be done at the end of the application.
-    fteik_finalizeF();
+    fteik_solver_finalizeF();
