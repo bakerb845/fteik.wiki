@@ -7,12 +7,12 @@ This being said, the user must now perform a few tasks to use the Fortran solver
     #include <fteik_fortran.h>
     // Initialize the solver with the grid-size, origin, grid spacing, number of FSM iterations,
     // and spherical to Cartesian cutoff.  This should be done only at the beginning of the program.
-    fteik_solver_initializeF(&nz, &nx, &ny, 
-                             &z0, &x0, &y0,
-                             &dz, &dx, &dy,
-                             &nsweep, &eps, &ierr);
+    fteik_solver_initializeF(nz, nx, ny,
+                             z0, x0, y0,
+                             dz, dx, dy,
+                             nsweep, epsS2C, &ierr);
     // Set the velocity model (this can be done as many times as desired).
-    fteik_solver_setVelocityModel64fF(&ncell, vel, &ierr);
+    fteik_solver_setVelocityModel64fF(ncell, vel, &ierr);
     // Set the source location in the velocity model (this can be done as many times as desired)
     fteik_solver_setSources64fF(1, &zs, &xs, &ys, &ierr);
     // Solve the Eikonal equation for source 1 using the level-set method
