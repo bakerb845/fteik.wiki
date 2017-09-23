@@ -21,3 +21,6 @@ This being said, the user must now perform a few tasks to use the Fortran solver
     fteik_solver_getTravelTimes64fF(&ngrd, tt, &ierr);
     // Finalize the solver.  This should be done at the end of the application.
     fteik_solver_finalizeF();
+
+Things to keep in mind, the initialization and finalization should only be performed once; at the beginning and end of the program respectively.  Conversely, many sources and velocity models can be set.  However, when a source or velocity model is set it overwrites the sources or velocity model in memory.
+
