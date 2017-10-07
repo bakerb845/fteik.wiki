@@ -2,6 +2,8 @@
 
 Source location is an important facet of seismological applications.  Traditionally, this activity has been by a Geiger-like optimization method.  However, uncertainty analysis of linearized inversions can be dubious and the posterior probability distribution functions can quit complicated depending on the acquisition geometry and acquired picks (e.g., Tarantola pg. 255).  To ameliorate this deficiency global search methods (grid-search and Monte Carlo) have been devised.  Examples include Anthony Lomax's NonLinLoc and Myers' BayesLoc.  Because it is easy to implement and demonstrates excellent scaling properties the grid-search location technique is chosen.
 
-# Decomposing the Communicator
+## Decomposing the MPI Communicator
 
-![Example of decomposing a 12 process global communicator into 3 source group communicators.  Each source group communicator contains four processes.](https://github.com/bakerb845/fteik/blob/master/doxygen/locationCommunicationManagement.jpg)
+As an example, we decompose the an MPI communicator with twelve processes.  The communicator will have three source groups and, necessarily, four processes per each source group.  The four processes communicate through a grid communicator.  The source groups will be able to evaluate, in parallel, the catalog events.  For each source, the four processes on the grid communicator will subdivide the domain into an approximately equal number of grid points.  At each grid point, the objective function will be tabulated.  This objective function computation may include an origin time estimation if desired.  After this objective function computation is performed by all processes on the grid communicator and global optimum for the source is reduced onto grid communicator's master process.  These master processes, which are underlined in the figure, can then reduce all objective functions for all sources onto the source group master process.  After this, a catalog has been relocated.
+
+![locatorGridDivision](https://github.com/bakerb845/fteik/blob/master/doxygen/locationCommunicationManagement.jpg)
