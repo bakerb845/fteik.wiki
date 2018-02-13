@@ -48,7 +48,8 @@ It is now possible to build the library with GCC.  To do this, someone might mak
 ## Building with the Intel compiler
     export CC=icc
     export CXX=icpc
-    export Fortran=ifort
+    export FC=ifort
+    export F90=ifort
     #!/bin/sh
     cmake ./ -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=./ \
