@@ -19,6 +19,7 @@ I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Ma
 
 ## Building with GCC
 It is now possible to build the library with GCC.  To do this, someone might make a script like
+
     #!/bin/sh
     cmake ./ -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=./ \
