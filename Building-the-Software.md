@@ -17,6 +17,37 @@ Optionally, one can potentially improve sorting with Intel's Performance Primiti
 # Building 
 I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Makefiles that work with the effort of editing a Makefile.inc.  To do this I configure CMake with a configuration script:
 
+## Building with GCC
+It is now possible to build the library with GCC.  To do this, someone might make a script like
+    #!/bin/sh
+    cmake ./ -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=./ \
+    -DFTEIK_USE_MPI=FALSE \
+    -DMPI_C_COMPILER=/path/to/mpi/mpicc \
+    -DMPI_C_INCLUDE_PATH=/path/to/mpi/include \
+    -DMPI_C_LIBRARIES=/path/to/mpi/libmpi.so \
+    -DMPI_Fortran_COMPILER=/home/path/to/mpi/mpif90 \
+    -DMPI_Fortran_INCLUDE_PATH=/path/to/mpi/include \
+    -DMPI_Fortran_LIBRARIES=/path/to/mpi/libmpi.so \
+    -DCMAKE_C_FLAGS="-O2 -g3 -Wall -std=gnu99" \
+    -DCMAKE_CXX_FLAGS="-O2 -g3 -Wall" \
+    -DCMAKE_Fortran_FLAGS="-g3 -O -Wall -fbounds-check" \
+    -DBOOST_INCLUDE_DIR=/usr/include/boost/ \
+    -DFTEIK_USE_H5=TRUE \
+    -DFTEIK_USE_INTEL=FALSE \
+    -DH5_C_INCLUDE_DIR=/usr/include \
+    -DIPP_LIBRARY="/opt/intel/ipp/lib/intel64_lin/libipps.so;/opt/intel/ipp/lib/intel64_lin/libippvm.so;/opt/intel/ipp/lib/intel64_lin/libippcore.so" \
+    -DIPP_INCLUDE_DIR=/opt/intel/ipp/include \
+    -DH5_LIBRARY=/path/to/hdf5/libhdf5.so \
+    -DXML2_INCLUDE_DIR=/path/to/xml2/include \
+    -DXML2_LIBRARY=/path/to/xml2/libxml2.so \
+    -DINIPARSER_INCLUDE_DIR=/path/to/iniparser/include \
+    -DINIPARSER_LIBRARY=/path/to/iniparser/libiniparser.a
+
+## Building with the Intel compiler
+    export CC=icc
+    export CXX=icpc
+    export Fortran=ifort
     #!/bin/sh
     cmake ./ -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=./ \
