@@ -46,6 +46,8 @@ It is now possible to build the library with GCC.  To do this, someone might mak
     -DINIPARSER_LIBRARY=/path/to/iniparser/libiniparser.a
 
 ## Building with the Intel compiler
+To compile with the Intel compiler suite one could modify the following script
+
     export CC=icc
     export CXX=icpc
     export FC=ifort
