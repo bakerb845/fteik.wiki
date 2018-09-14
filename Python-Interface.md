@@ -16,7 +16,7 @@ The following libraries are recommended but not required
 
 ## Setting Up Your Environment
 
-After installing xcloc and setting the LD\_LIBRARY\_PATH in the bashrc, e.g,.
+After installing fteik and setting the LD\_LIBRARY\_PATH in the bashrc, e.g,.
 
     LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/path/to/fteik/lib
     export LD_LIBRARY_PATH
@@ -40,7 +40,6 @@ The first task is to initialize the fteik Python class.  This can be done by
 
      from fteik2d import fteik2d
      fteik2d = fteik2d()
-     xcloc.initialize(dt, npts, ngrd, nsignals=nsignals)
 
 ### Creating a Physical Model
 
