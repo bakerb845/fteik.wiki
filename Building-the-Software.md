@@ -21,6 +21,17 @@ I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Ma
 It is now possible to build the library with GCC.  To do this, someone might make a script like
 
     #!/bin/sh
+    if [ -f Makefile ]; then
+       make clean
+    fi
+    if [ -f CMakeCache.txt ]; then
+       echo "Removing CMakeCache.txt"
+       rm CMakeCache.txt
+    fi
+    if [ -d CMakeFiles ]; then
+       echo "Removing CMakeFiles"
+       rm -rf CMakeFiles
+    fi
     cmake ./ -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=./ \
     -DFTEIK_USE_MPI=FALSE \
@@ -48,11 +59,22 @@ It is now possible to build the library with GCC.  To do this, someone might mak
 ## Building with the Intel compiler
 To compile with the Intel compiler suite one could modify the following script
 
+    #!/bin/sh
     export CC=icc
     export CXX=icpc
     export FC=ifort
     export F90=ifort
-    #!/bin/sh
+    if [ -f Makefile ]; then
+       make clean
+    fi
+    if [ -f CMakeCache.txt ]; then
+       echo "Removing CMakeCache.txt"
+       rm CMakeCache.txt
+    fi
+    if [ -d CMakeFiles ]; then
+       echo "Removing CMakeFiles"
+       rm -rf CMakeFiles
+    fi
     cmake ./ -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=./ \
     -DCMAKE_C_COMPILER=/opt/intel/bin/icc \
