@@ -1,4 +1,5 @@
-Welcome to the fteik wiki.  fteik is a parallel version of Noble, Gesret, and Belayouni's finite difference eikonal solver.  The parallelization strategies are based largely on the sweep parallelization described by Zhao, 2007 and level-scheduling method described by Detrixhe et. al., 2014.
+This is a parallel fast sweeping Eikonal solver based largely on the work of Noble, Gesret, and Belayouni (2014) and Detrixhe (2016).  The gist is that Noble et al. made a really nice finite difference stencil, particularly near the source, and Detrixhe developed some really nice parallelization strategies.  Being completely unoriginal I decided to slam the two things together with the hope being that a high-accuracy coarse grid and parallelization can both reduce the actual time required to perform a sweep as in Zhao, 2007.  
+
 
 Here you can find information on
   - An overview of building the software package is described [here](https://github.com/bakerb845/fteik/wiki/Building-the-Software).
