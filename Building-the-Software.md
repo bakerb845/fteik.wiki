@@ -19,7 +19,7 @@ I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Ma
 
 ## Build with GCC
 
-The MPI code isn't yet finished.  The best bet is a configuration script like
+The MPI code isn't yet finished.  The best bet is to make a configuration script 
 
     #!/bin/sh
     if [ -f Makefile ]; then
@@ -47,6 +47,10 @@ The MPI code isn't yet finished.  The best bet is a configuration script like
     -DH5_LIBRARY=/home/bakerb25/C/hdf5-1.10.1_intel/lib/libhdf5.so \
     -DXML2_INCLUDE_DIR=/usr/include/libxml2 \
     -DXML2_LIBRARY=/usr/lib/x86_64-linux-gnu/libxml2.so
+
+then run it in the root source directory
+
+    myCMakeConfigScript.sh
 
 ## Building with GCC and MPI
 It is now possible to build the library with GCC.  To do this, someone might make a script like
