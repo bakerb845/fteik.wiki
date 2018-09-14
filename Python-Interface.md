@@ -49,7 +49,6 @@ The next task is to define the physical model.  This is done once on startup.  T
      nx = 101
      nz = 101
      dx = 10.0
-     dy = 1.0
      dz = 10.0
      fteik2d.initialize(nx, nz, dx, dz, verbose=3)
 
