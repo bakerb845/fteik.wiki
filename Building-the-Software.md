@@ -3,14 +3,15 @@ This is a parallel fast sweeping Eikonal solver based largely on the work of Nob
 # Prerequisites
 This is a fairly minimal library in terms of additional software requirements.  For visualization I save results to HDF5 archives and contextualize the archives with lightweight XML wrappers.  To perform the level-set reordering I use Boost's topoological sort (header file implementation only - no library required).  After that, everything is self-contained to C, C++, and Fortran 2008.  The core algorithms were written in Fortran because I find commercial Fortran compilers can generate pretty efficient code and Fortran is completely supported by MPI. To summarize, the required packages are:
 
- - Fortran 2008
- - C 2011
- - C++ 2014
- - MPI
- - CMake
- - HDF5 1.10.1
- - libxml2
- - Boost
+ - A Fortran 2008 compliant Fortran compiler.
+ - A C 2011 compliant C compiler.
+ - [CMake](https://cmake.org/) v2.8 or greater.
+
+Optionally, one should have 
+
+ - A C++ 2011 compliant compiler and [Boost](https://www.boost.org/) for the graph reordering unit test.
+ - MPI to build the MPI interface.
+ - [HDF5](https://support.hdfgroup.org/HDF5/) and [libxml2](http://xmlsoft.org/) for file IO.
 
 Optionally, one can potentially improve sorting with Intel's Performance Primitives.  
 
