@@ -12,8 +12,7 @@ Optionally, one should have
  - A C++ 2011 compliant compiler and [Boost](https://www.boost.org/) for the graph reordering unit test.
  - MPI to build the MPI interface.
  - [HDF5](https://support.hdfgroup.org/HDF5/) and [libxml2](http://xmlsoft.org/) for file IO.
-
-Optionally, one can potentially improve sorting with Intel's Performance Primitives.  
+ - [Intel's Performance Primitives](https://software.intel.com/en-us/intel-ipp) for improved sorting.  
 
 # Configuring CMake
  
