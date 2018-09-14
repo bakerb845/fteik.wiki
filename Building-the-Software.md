@@ -14,10 +14,11 @@ This is a fairly minimal library in terms of additional software requirements.  
 
 Optionally, one can potentially improve sorting with Intel's Performance Primitives.  
 
-# Building 
-I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Makefiles that work with the effort of editing a Makefile.inc.  To do this I configure CMake with a configuration script:
+# Configuring CMake
+ 
+Some example scripts are presented for configuring the CMake.
 
-## Build with GCC
+## Configuring With GCC
 
 The MPI code isn't yet finished.  The best bet is to make a configuration script 
 
@@ -52,7 +53,7 @@ then run it in the root source directory
 
     myCMakeConfigScript.sh
 
-## Building with GCC and MPI
+## Configuring With GCC and MPI
 It is now possible to build the library with GCC.  To do this, someone might make a script like
 
     #!/bin/sh
@@ -91,7 +92,7 @@ It is now possible to build the library with GCC.  To do this, someone might mak
     -DINIPARSER_INCLUDE_DIR=/path/to/iniparser/include \
     -DINIPARSER_LIBRARY=/path/to/iniparser/libiniparser.a
 
-## Building with the Intel compiler
+## Configuring With the Intel compiler
 To compile with the Intel compiler suite one could modify the following script
 
     #!/bin/sh
@@ -134,3 +135,19 @@ To compile with the Intel compiler suite one could modify the following script
     -DH5_LIBRARY=/home/bakerb25/C/hdf5-1.10.1_intel/lib/libhdf5.so \
     -DXML2_INCLUDE_DIR=/usr/include/libxml2 \
     -DXML2_LIBRARY=/usr/lib/x86_64-linux-gnu/libxml2.so
+
+# Compiling the Software
+
+After cmake has been successfully configured one would type
+
+    make
+
+in the root source directory to compile the software.
+
+# Doxygen
+
+The developer-level documentation can be made by typing
+
+     doxygen Doxyfile
+
+in the root source directory.
