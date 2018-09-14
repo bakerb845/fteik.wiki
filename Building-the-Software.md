@@ -17,7 +17,38 @@ Optionally, one can potentially improve sorting with Intel's Performance Primiti
 # Building 
 I'm not a huge fan of CMake.  But I've descended on a strategy that can yield Makefiles that work with the effort of editing a Makefile.inc.  To do this I configure CMake with a configuration script:
 
-## Building with GCC
+## Build with GCC
+
+The MPI code isn't yet finished.  The best bet is a configuration script like
+
+    #!/bin/sh
+    if [ -f Makefile ]; then
+       make clean
+    fi
+    if [ -f CMakeCache.txt ]; then
+       echo "Removing CMakeCache.txt"
+       rm CMakeCache.txt
+    fi
+    if [ -d CMakeFiles ]; then
+       echo "Removing CMakeFiles"
+       rm -rf CMakeFiles
+    fi
+    cmake ./ -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=./ \
+    -DCMAKE_C_FLAGS="-O2 -g3 -Wall -std=c11" \
+    -DCMAKE_CXX_FLAGS="-O2 -g3 -Wall" \
+    -DCMAKE_Fortran_FLAGS="-g3 -O -Wall -fbounds-check" \
+    -DBOOST_INCLUDE_DIR=/home/bakerb25/cpp/boost_1_64_0 \
+    -DFTEIK_USE_H5=TRUE \
+    -DFTEIK_USE_INTEL=TRUE \
+    -DH5_C_INCLUDE_DIR=/home/bakerb25/C/hdf5-1.10.1_intel/include \
+    -DIPP_LIBRARY="/opt/intel/ipp/lib/intel64_lin/libipps.so;/opt/intel/ipp/lib/intel64_lin/libippvm.so;/opt/intel/ipp/lib/intel64_lin/libippcore.so" \
+    -DIPP_INCLUDE_DIR=/opt/intel/ipp/include \
+    -DH5_LIBRARY=/home/bakerb25/C/hdf5-1.10.1_intel/lib/libhdf5.so \
+    -DXML2_INCLUDE_DIR=/usr/include/libxml2 \
+    -DXML2_LIBRARY=/usr/lib/x86_64-linux-gnu/libxml2.so
+
+## Building with GCC and MPI
 It is now possible to build the library with GCC.  To do this, someone might make a script like
 
     #!/bin/sh
