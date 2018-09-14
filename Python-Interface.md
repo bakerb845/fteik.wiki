@@ -51,8 +51,6 @@ The next task is to define the physical model.  This is done once on startup.  T
      dx = 10.0
      dy = 1.0
      dz = 10.0
-     nrec = 11
-
      fteik2d.initialize(nx, nz, dx, dz, verbose=3)
 
 ### Creating a Velocity Model
@@ -75,13 +73,32 @@ fteik can set sources on-the-fly which can be useful in tomography.  Setting sou
 
 fteik can also can set receivers on-the-fly.  Setting receivers is optional.  A list of receivers distributed along the free surface can be specified as follows.
 
+     nrec = 11
      xrec = linspace((nx-1)*dx*0.2, (nx-1)*dx*0.8, nrec)
      zrec = zeros(nrec)
      fteik2d.setReceivers(xrec, zrec)
 
 ### Solving the Eikonal Equation
 
-Now that the velocity model and source is set the eikonal equaiton is solved with the level-set fast marching method 
+Now that the velocity model and source is set the eikonal equation is solved with the level-set fast marching method 
 
      fteik2d.solveLSM() 
+
+### Getting the Travel Times at Receivers
+
+Typically, one will want the travel times at receivers.  If the receiver list has been set and then after the solution phase one can obtain the travel times with
+
+     ttrec = fteik2d.getTravelTimes()
+
+### Getting the Travel Time Field
+
+For other applications, like in computing reciprocity travel time fields, the travel time field is desired.  It can be obtained with 
+
+     ttfield = fteik2d.getTravelTimeField()
+
+### Finalizing the Solver
+
+When finished using the solver the memory can be released by specifying
+
+    fteik2d.free()
 
