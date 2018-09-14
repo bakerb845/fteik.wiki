@@ -1,6 +1,6 @@
 # Python
 
-Python3 bindings are available to interface to the fteik library.  Unless the library path is explicitly specified then it is important to understand that Python will scrape the system's load library path, LD\_LIBRARY\_PATH, in attempt to find the xcloc shared library.  After the library is obtained a [ctypes](https://docs.python.org/3/library/ctypes.html) interface is used to directly call xcloc. 
+Python3 bindings are available to interface to the fteik library.  Unless the library path is explicitly specified then it is important to understand that Python will scrape the system's load library path, LD\_LIBRARY\_PATH, in attempt to find the fteik shared library.  After the library is obtained a [ctypes](https://docs.python.org/3/library/ctypes.html) interface is used to directly call fteik. 
 
 ## Prerequisites
 
